@@ -73,3 +73,22 @@ To run only the links tests, run:
 ```bash
 $ python -m unittest discover tests/ --verbose --pattern "test_validate_links.py"
 ```
+
+To run the catalog tests, run:
+
+```bash
+$ python -m unittest discover tests/ --verbose --pattern "test_catalog.py"
+```
+
+## 目录工作区
+
+`catalog` 从仓库根目录 `README.md` 的 Index 分类表格解析公开 API，并支持搜索、筛选、选择和导出。它不访问网络，也不新增表格里没有的条目。使用说明见 [docs/使用说明.md](../docs/使用说明.md)。
+
+在仓库根目录运行：
+
+```bash
+$ python scripts/catalog/cli.py count
+$ python scripts/catalog/cli.py search --category Weather --auth No
+$ python scripts/catalog/cli.py export --format csv --output weather.csv --category Weather --auth No
+$ python scripts/catalog/cli.py build --check
+```
